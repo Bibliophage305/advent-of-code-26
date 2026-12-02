@@ -1,6 +1,4 @@
 from collections import Counter
-from functools import reduce
-from operator import mul
 
 import advent
 
@@ -10,7 +8,7 @@ class Solver(advent.Advent):
 		return [int(i[0]) for i in Counter(data).most_common()]
 
 	def part_1(self, data):
-		return reduce(mul, data[:3])
+		return data[0] * data[1] * data[2]
 
 	def part_2(self, data):
-		return reduce(mul, data[-3:])
+		return data[-3] * data[-2] * data[-1]
