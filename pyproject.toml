@@ -14,3 +14,24 @@ dependencies = [
 [tool.taskipy.tasks]
 create = "uv run advent_of_code/create.py"
 day = "uv run advent_of_code/run.py"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+
+[tool.ruff.lint.isort]
+case-sensitive = true

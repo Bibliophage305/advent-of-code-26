@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -e
+
+# Find uv
+if ! command -v uv >/dev/null 2>&1; then
+    echo "Error: uv not found in PATH"
+    exit 1
+fi
+
+# Get staged Python files
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.py')
+
+# Nothing to do if no Python files are staged
+if [ -z "$files" ]; then
+    exit 0
+fi
+
+echo "Running Ruff lint..."
+uv run ruff check --fix $files
+
+echo "Running Ruff formatter..."
+uv run ruff format $files
+
+# Stage the formatting and lint fixes
+git add $files
