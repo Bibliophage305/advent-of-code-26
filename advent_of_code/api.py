@@ -144,9 +144,9 @@ def get_test_solution(day: int, part: int) -> str:
 def number_of_parts_solved(day: int) -> int:
 	"""
 	Returns:
-	    0 → none solved
-	    1 → part 1 solved
-	    2 → both solved
+		0 → none solved
+		1 → part 1 solved
+		2 → both solved
 	"""
 	soup = _get_day_html(day)
 

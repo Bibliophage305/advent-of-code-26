@@ -8,9 +8,9 @@ class Advent:
 	Base class for Advent of Code solution runners.
 
 	Subclass this for each day. Implement:
-	    - process_data(self, raw_lines)
-	    - part_1(self, *data)
-	    - part_2(self, *data)
+		- process_data(self, raw_lines)
+		- part_1(self, *data)
+		- part_2(self, *data)
 	"""
 
 	test_data_paths = ("test_data", "test_data")
